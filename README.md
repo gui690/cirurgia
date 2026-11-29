@@ -1,1 +1,143 @@
-# cirurgia
+# Cirurgia Conectada
+
+Plataforma que centraliza as orientações pré e pós-operatórias entre hospital, equipe de saúde e paciente.
+Esta é a implementação da **Entrega 04 — Design da Interface**: identidade visual, catálogo de componentes, as 10 telas
+prototipadas, o fluxo navegacional e o fluxo de sintomas do diagrama de sequência, funcionando de ponta a ponta.
+
+- **Interface web** (React + Vite), pensada primeiro para o celular e adaptada para computador.
+- **API** (Node.js + Express) com autenticação por token e controle de acesso por perfil.
+- **Banco de dados MongoDB.** Sem MongoDB configurado, o sistema usa um arquivo local (`data/db.json`) com a mesma interface, para rodar sem instalar nada.
+
+## Como rodar
+
+Requisitos: Node.js 18 ou superior.
+
+```bash
+npm install
+npm run build     # compila a interface
+npm start         # sobe API + interface em http://localhost:3001
+```
+
+Para desenvolver com recarga automática:
+
+```bash
+npm run dev       # interface em http://localhost:5173 (API em 3001)
+```
+
+Com MongoDB:
+
+```bash
+cp .env.example .env   # ajuste MONGODB_URI e JWT_SECRET
+MONGODB_URI="mongodb://localhost:27017" JWT_SECRET="um-segredo-longo" npm start
+```
+
+Na primeira execução, com o banco vazio, são criados dados de demonstração. Para recriá-los: `npm run seed`.
+
+### Contas de demonstração (senha: `cirurgia123`)
+
+| Perfil        | E-mail                          | O que mostra                                                  |
+|---------------|---------------------------------|---------------------------------------------------------------|
+| Paciente      | maria@email.com                 | Cirurgia em 6 dias, preparo pela metade, resposta da equipe   |
+| Paciente      | joao@email.com                  | Cirurgia em 2 dias, sintoma intenso aguardando avaliação      |
+| Paciente      | ana@email.com                   | Preparo completo                                              |
+| Profissional  | helena@cirurgiaconectada.com    | Painel com alertas, cadastro de cirurgia, avaliação           |
+| Administrador | admin@cirurgiaconectada.com     | Gestão de usuários                                            |
+
+Na tela de login, "Contas de demonstração" preenche os campos com um toque.
+
+### Testes
+
+```bash
+npm test                                            # API, com banco em memória
+MONGODB_URI_TESTE="mongodb://localhost:27017" npm test   # a mesma suíte contra um MongoDB real
+```
+
+Os testes cobrem login (UC10), controle de acesso por perfil, confirmação de orientações e checklist
+(UC20, UC21, UC30), o fluxo completo do diagrama de sequência (UC40 → UC80), o cadastro de cirurgia (UC60, UC61) e a gestão de usuários (UC50).
+
+## Telas e rastreabilidade
+
+| Tela                    | Rota                               | Perfil        | Caso de uso         | Requisito  |
+|-------------------------|------------------------------------|---------------|---------------------|------------|
+| 5.1 Login               | `/entrar`                          | Todos         | UC10                | RF01       |
+| 5.2 Menu do paciente    | `/paciente`                        | Paciente      | UC20 a UC90         | RF02 a RF06|
+| 5.3 Orientações         | `/paciente/orientacoes`            | Paciente      | UC20, UC21          | RF02, RF03 |
+| 5.4 Checklist           | `/paciente/checklist`              | Paciente      | UC30                | RF04       |
+| 5.5 Registrar sintomas  | `/paciente/sintomas`               | Paciente      | UC40                | RF05       |
+| 5.6 Lembretes           | `/paciente/lembretes`              | Paciente      | UC90 (API10)        | RF06       |
+| 5.7 Painel              | `/profissional`, `/profissional/pacientes/:id` | Profissional | UC70     | RF09       |
+| 5.8 Cadastrar cirurgia  | `/profissional/cirurgias/nova`     | Profissional  | UC60, UC61          | RF07, RF08 |
+| 5.9 Avaliar sintomas    | `/profissional/sintomas`, `/profissional/sintomas/:id` | Profissional | UC80 | RF10 |
+| 5.10 Gerenciar usuários | `/admin/usuarios`                  | Administrador | UC50                | RF11       |
+
+Fluxo navegacional (seção 7): o login direciona conforme o perfil (paciente → menu; profissional → painel;
+administrador → gestão de usuários). Login inválido mostra o erro e mantém o usuário na tela. Qualquer tela
+principal leva ao perfil, onde está a opção "Sair da conta".
+
+## Arquitetura (Ator → Boundary → Control → Entity)
+
+```
+client/src/pages/*        Boundary  telas (telaSintomas, painelProfissional, ...)
+server/app.js             Rotas HTTP: autenticação, perfil e validação de entrada
+server/control.js         Control   CirurgiaControl: regras de negócio
+server/notificacoes.js              Serviço de notificação (API10)
+server/store.js           Entity    MongoDB (ou arquivo local) — usuarios, cirurgias,
+                                    orientacoes, checklist, sintomas, lembretes
+```
+
+A interface nunca acessa as entidades diretamente: toda leitura e escrita passa pela API e pelo controle,
+como pede a regra de comunicação do diagrama de sequência.
+
+## Identidade visual aplicada
+
+| Token          | Cor       | Uso                                                       |
+|----------------|-----------|-----------------------------------------------------------|
+| Azul hospitalar| `#1F6FA8` | Barra superior, botões principais                         |
+| Azul escuro    | `#154B73` | Nome do aplicativo, destaques                             |
+| Verde          | `#2E9E6B` | Progresso e marcas de concluído                           |
+| Verde (texto)  | `#217A52` | Botões de confirmação com texto branco                    |
+| Âmbar          | `#F5A623` | Pendências e avisos, sempre com texto escuro              |
+| Vermelho       | `#C8433A` | Erros e alertas críticos                                  |
+| Fundo          | `#F3F7FA` / `#FFFFFF` | Telas e cartões                               |
+| Texto          | `#1E2A32` | Texto principal                                           |
+
+**Validação de contraste (pedida no documento):** o verde `#2E9E6B` com texto branco tem 3,4:1, abaixo do mínimo de 4,5:1.
+Ele foi mantido para barras de progresso e ícones, e os botões de confirmação usam o tom `#217A52` (5,3:1). O âmbar
+nunca leva texto branco; selos âmbar usam texto `#8A5300`. As demais combinações passam no nível AA.
+
+**Tipografia:** Atkinson Hyperlegible Next, fonte criada para leitores com baixa visão, que diferencia bem letras
+parecidas (I/l/1, O/0). Corpo de texto em 17px e áreas de toque de no mínimo 44–52px, pensando em pacientes de diferentes idades.
+
+**Princípios do documento, como foram aplicados:**
+- Estado nunca comunicado só por cor: selos "Pendente"/"Confirmada" têm texto e ícone; o checklist mostra a marca e a palavra "OK"/"Falta".
+- Feedback em toda ação: botões mostram "Entrando…", "Enviando…", "Salvando…" e ficam bloqueados para evitar envios duplicados; mensagens de sucesso aparecem ao fim.
+- Erros aparecem junto do campo, dizendo como corrigir.
+- Aviso de emergência fixo na tela de sintomas, com link para ligar 192.
+- Navegação por teclado com foco visível, link "Pular para o conteúdo", rótulos para leitores de tela e respeito à preferência de movimento reduzido.
+
+## Decisões tomadas para as pendências de especificação
+
+O documento listou pontos "a definir". Esta implementação adota as opções abaixo, fáceis de mudar se a equipe decidir diferente:
+
+| Pendência | Decisão implementada |
+|-----------|----------------------|
+| Cadastro de pacientes | Apenas pelo administrador. A tela de login informa que a conta é criada pela equipe do hospital. |
+| Confirmação de orientação pode ser desfeita? | Não. A confirmação é registrada com data e hora, como um aceite. |
+| Quem marca o checklist | O paciente marca suas etapas. A etapa "Orientações confirmadas" é automática: fica OK quando todas as orientações são confirmadas. |
+| Sintoma intenso | Gera alerta imediato ao profissional responsável, aparece em vermelho no topo do painel e no início da fila de avaliação. O paciente vê um aviso para ligar 192 em casos graves. |
+| Paciente vê a avaliação? | Sim. A resposta aparece no histórico de sintomas e o paciente recebe um lembrete avisando. |
+| Canal e antecedência dos lembretes (UC90) | Notificação dentro do aplicativo. Ao cadastrar a cirurgia são criados: "Confirme as orientações" (na hora), "Siga a orientação de jejum" (véspera, 20h) e "Dia da sua cirurgia". O serviço `server/notificacoes.js` aceita novos canais (e-mail, SMS, push). |
+| Seleção do paciente no cadastro de cirurgia | Lista com nome e e-mail. A tela do paciente também tem atalho para cadastrar cirurgia. |
+| Ordenação do painel | Alertas primeiro (padrão), data da cirurgia, menor progresso ou nome, mais busca por nome. |
+| Desativar ou excluir usuários | Apenas desativar: o acesso é bloqueado na hora e o histórico de saúde fica guardado. |
+| Segurança e LGPD | Senhas com hash bcrypt, sessão por token com validade de 8 horas, acesso às rotas controlado por perfil, limite de tentativas de login e dados de saúde servidos sem cache. |
+
+## Plano de testes de usabilidade
+
+O plano da seção 6.1 do documento pode ser aplicado diretamente sobre esta versão, usando as contas de demonstração:
+entrar no aplicativo, ler e confirmar uma orientação, acompanhar o checklist, registrar um sintoma, encontrar um lembrete,
+cadastrar uma cirurgia, avaliar um sintoma e cadastrar um usuário.
+
+## Capturas de tela
+
+As capturas de todas as telas estão em [`docs/telas/`](docs/telas/) (celular, 390px, e computador, 1280px).
