@@ -1,5 +1,6 @@
 import './env.js';
 import os from 'node:os';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { criarStore } from './store.js';
@@ -26,6 +27,21 @@ const servidor = app.listen(porta, () => {
   for (const ip of ips) console.log(`No celular (mesmo Wi-Fi): http://${ip}:${porta}`);
   console.log('');
 });
+
+servidor.on('error', (erro) => {
+  if (erro.code === 'EADDRINUSE') {
+    console.error(`\n[erro] A porta ${porta} já está em uso: provavelmente o Elo já está rodando em outro terminal.`);
+    console.error(`       Feche o outro terminal (ou aperte Ctrl+C nele) e rode "npm start" de novo.`);
+    console.error(`       Ou use outra porta:  PORT=3002 npm start\n`);
+  } else {
+    console.error(`\n[erro] Não foi possível ligar o servidor: ${erro.message}\n`);
+  }
+  process.exit(1);
+});
+
+if (!fs.existsSync(path.join(raiz, 'dist', 'index.html'))) {
+  console.warn('\n[aviso] A interface ainda não foi compilada. Rode "npm run build" e depois "npm start" de novo.\n');
+}
 
 for (const sinal of ['SIGINT', 'SIGTERM']) {
   process.on(sinal, () => servidor.close(async () => (await store.fechar(), process.exit(0))));
