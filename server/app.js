@@ -104,7 +104,18 @@ export function criarApp(store, { pastaWeb } = {}) {
 
   // Interface web compilada (npm run build)
   if (pastaWeb && fs.existsSync(path.join(pastaWeb, 'index.html'))) {
-    app.use(express.static(pastaWeb, { index: false, maxAge: '1h' }));
+    app.use(
+      express.static(pastaWeb, {
+        index: false,
+        maxAge: '1h',
+        setHeaders: (res, arquivo) => {
+          // Arquivos com hash no nome nunca mudam; o service worker e o manifesto precisam estar sempre atualizados.
+          if (arquivo.includes(`${path.sep}assets${path.sep}`)) res.set('Cache-Control', 'public, max-age=31536000, immutable');
+          if (/(sw\.js|manifest\.webmanifest)$/.test(arquivo)) res.set('Cache-Control', 'no-cache');
+          if (arquivo.endsWith('.webmanifest')) res.type('application/manifest+json');
+        },
+      })
+    );
     app.get('/{*rota}', (_req, res) => res.sendFile(path.join(pastaWeb, 'index.html')));
   }
 

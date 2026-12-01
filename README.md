@@ -41,6 +41,18 @@ Com o `MONGODB_URI` vazio, o sistema usa o arquivo local `data/db.json`.
 
 Na primeira execução, com o banco vazio, são criados dados de demonstração. Para recriá-los: `npm run seed`.
 
+### Instalar como aplicativo
+
+O Elo é um aplicativo web instalável (PWA): ganha ícone próprio e abre em janela própria, sem barra de endereço.
+
+- **No computador (Chrome ou Edge):** com `npm start` rodando, abra http://localhost:3001 e clique no ícone de
+  instalar, no fim da barra de endereço (ou menu ⋮ → *Transmitir, salvar e compartilhar → Instalar página como app*).
+- **No celular:** ao ligar, o terminal mostra o endereço `No celular (mesmo Wi-Fi): http://...`. Com o celular
+  no mesmo Wi-Fi, abra esse endereço e use *Adicionar à tela inicial* (Android: menu ⋮; iPhone: botão Compartilhar).
+  A instalação completa no celular exige o app publicado num endereço `https://`.
+
+Os dados de saúde (`/api`) nunca ficam guardados no aparelho: sempre vêm do servidor.
+
 ### Contas de demonstração (senha: `cirurgia123`)
 
 | Perfil        | E-mail                          | O que mostra                                                  |
