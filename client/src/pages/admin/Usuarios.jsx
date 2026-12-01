@@ -5,7 +5,7 @@ import { NOME_PERFIL } from '../../formato.js';
 import Icone from '../../components/Icone.jsx';
 import { Avatar, Botao, Carregando, ErroCarga, Selo, Tela, Vazio, useDados } from '../../components/ui.jsx';
 
-export const TOM_PERFIL = { paciente: 'verde', profissional: 'azul', administrador: 'ambar' };
+export const TOM_PERFIL = { paciente: 'verde', profissional: 'roxo', administrador: 'ambar' };
 
 export default function Usuarios() {
   const navegar = useNavigate();

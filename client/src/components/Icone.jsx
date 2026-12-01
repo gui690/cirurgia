@@ -46,10 +46,28 @@ export default function Icone({ nome, tamanho = 22, className, titulo }) {
 }
 
 // Logotipo: cruz da saúde com dois pontos conectados (paciente e equipe).
-export function Logo({ tamanho = 72 }) {
+export function Logo({ tamanho = 72, claro = false }) {
+  const id = `logo-${tamanho}`;
+  if (claro) {
+    // versão para fundos roxos: círculo branco com a cruz em roxo
+    return (
+      <svg width={tamanho} height={tamanho} viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#fff" />
+        <path d="M27 15h10v12h12v10H37v12H27V37H15V27h12z" fill="#6D3FD0" />
+        <circle cx="41" cy="9.5" r="3.5" fill="#2E9E6B" />
+        <circle cx="54.5" cy="23" r="3.5" fill="#2E9E6B" />
+      </svg>
+    );
+  }
   return (
     <svg width={tamanho} height={tamanho} viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="30" fill="#1F6FA8" />
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#8A5CF0" />
+          <stop offset="1" stopColor="#3E1F86" />
+        </linearGradient>
+      </defs>
+      <circle cx="32" cy="32" r="30" fill={`url(#${id})`} />
       <path d="M27 15h10v12h12v10H37v12H27V37H15V27h12z" fill="#fff" />
       <path d="M43 10a24 24 0 0 1 11 11" stroke="#7FE0B1" strokeWidth="3" strokeLinecap="round" fill="none" />
       <circle cx="41" cy="9.5" r="3.5" fill="#7FE0B1" />

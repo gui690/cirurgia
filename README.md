@@ -93,20 +93,27 @@ como pede a regra de comunicação do diagrama de sequência.
 
 ## Identidade visual aplicada
 
+A marca usa **tons de roxo**. O documento original propunha azul; a troca vale só para a cor da marca.
+Verde, âmbar e vermelho continuam com o significado da Entrega 04 (concluído, atenção e erro), para o
+paciente não confundir um aviso com um botão.
+
 | Token          | Cor       | Uso                                                       |
 |----------------|-----------|-----------------------------------------------------------|
-| Azul hospitalar| `#1F6FA8` | Barra superior, botões principais                         |
-| Azul escuro    | `#154B73` | Nome do aplicativo, destaques                             |
+| Roxo profundo  | `#3E1F86` | Barra superior, nome do aplicativo                        |
+| Roxo           | `#6D3FD0` | Botões principais, links, seleção                         |
+| Roxo claro     | `#F0EAFD` | Fundo de selos e avisos informativos                      |
+| Lilás          | `#E2D6FF` | Texto de apoio sobre o roxo                               |
 | Verde          | `#2E9E6B` | Progresso e marcas de concluído                           |
 | Verde (texto)  | `#217A52` | Botões de confirmação com texto branco                    |
 | Âmbar          | `#F5A623` | Pendências e avisos, sempre com texto escuro              |
 | Vermelho       | `#C8433A` | Erros e alertas críticos                                  |
-| Fundo          | `#F3F7FA` / `#FFFFFF` | Telas e cartões                               |
-| Texto          | `#1E2A32` | Texto principal                                           |
+| Fundo          | `#F7F4FC` / `#FFFFFF` | Telas e cartões                               |
+| Texto          | `#231B33` | Texto principal                                           |
 
-**Validação de contraste (pedida no documento):** o verde `#2E9E6B` com texto branco tem 3,4:1, abaixo do mínimo de 4,5:1.
-Ele foi mantido para barras de progresso e ícones, e os botões de confirmação usam o tom `#217A52` (5,3:1). O âmbar
-nunca leva texto branco; selos âmbar usam texto `#8A5300`. As demais combinações passam no nível AA.
+**Validação de contraste (pedida no documento):** roxo com branco tem 6,4:1, a barra tem 12:1 e o texto de apoio
+6,6:1 sobre o fundo. O verde `#2E9E6B` com texto branco tem 3,4:1, abaixo do mínimo de 4,5:1, então ele fica
+para barras de progresso e ícones, e os botões de confirmação usam `#217A52` (5,3:1). O âmbar nunca leva texto
+branco. A borda dos campos (`#9A88C2`, 3,1:1) atende ao mínimo para componentes de interface.
 
 **Tipografia:** Atkinson Hyperlegible Next, fonte criada para leitores com baixa visão, que diferencia bem letras
 parecidas (I/l/1, O/0). Corpo de texto em 17px e áreas de toque de no mínimo 44–52px, pensando em pacientes de diferentes idades.

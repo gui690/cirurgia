@@ -39,7 +39,7 @@ export default function Painel() {
   const semana = pacientes.filter((p) => p.cirurgia && diasAte(p.cirurgia.data) >= 0 && diasAte(p.cirurgia.data) <= 7).length;
 
   return (
-    <Tela titulo="Painel" larga marca={<span className="barra__marca"><Logo tamanho={30} /> Painel</span>}>
+    <Tela titulo="Painel" larga marca={<span className="barra__marca"><Logo tamanho={30} claro /> Painel</span>}>
       <div className="painel-topo">
         <div>
           <h2 className="titulo-tela">Olá, {primeiroNome(usuario.nome)}</h2>

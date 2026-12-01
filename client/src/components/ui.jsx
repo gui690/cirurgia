@@ -96,7 +96,7 @@ export function CampoSenha({ valor, aoMudar, erro, rotulo = 'Senha', autoComplet
 }
 
 /* ---------- Selo de status: texto + cor, nunca só cor ---------- */
-export function Selo({ tom = 'azul', icone, children }) {
+export function Selo({ tom = 'roxo', icone, children }) {
   return (
     <span className={`selo selo--${tom}`}>
       {icone && <Icone nome={icone} tamanho={15} />}

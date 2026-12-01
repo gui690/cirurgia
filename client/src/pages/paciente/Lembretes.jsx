@@ -59,7 +59,7 @@ function Lembrete({ l, destaque, passado }) {
         <h3>{l.titulo}</h3>
         <p className="lembrete__quando">
           {quando(l.dataHora)}
-          {destaque && <Selo tom="azul">Mais próximo</Selo>}
+          {destaque && <Selo tom="roxo">Mais próximo</Selo>}
           {novo && <Selo tom="ambar">Novo</Selo>}
         </p>
         {l.mensagem && <p className="lembrete__msg">{l.mensagem}</p>}

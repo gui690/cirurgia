@@ -9,7 +9,7 @@ export default function Perfil() {
       <div className="perfil-cabecalho">
         <Avatar nome={usuario.nome} />
         <h2 className="titulo-tela" style={{ fontSize: 24 }}>{usuario.nome}</h2>
-        <Selo tom={usuario.perfil === 'paciente' ? 'verde' : usuario.perfil === 'profissional' ? 'azul' : 'ambar'}>{NOME_PERFIL[usuario.perfil]}</Selo>
+        <Selo tom={usuario.perfil === 'paciente' ? 'verde' : usuario.perfil === 'profissional' ? 'roxo' : 'ambar'}>{NOME_PERFIL[usuario.perfil]}</Selo>
       </div>
       <div className="cartao">
         <dl className="dados">

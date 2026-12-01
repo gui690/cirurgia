@@ -9,7 +9,7 @@ const OPCOES = [
   { valor: 'moderada', rotulo: 'Moderada', apoio: 'Atrapalha o dia', barras: 2 },
   { valor: 'intensa', rotulo: 'Intensa', apoio: 'Muito forte', barras: 3 },
 ];
-export const TOM_INTENSIDADE = { leve: 'azul', moderada: 'ambar', intensa: 'vermelho' };
+export const TOM_INTENSIDADE = { leve: 'roxo', moderada: 'ambar', intensa: 'vermelho' };
 
 export default function Sintomas() {
   const toast = useToast();

@@ -62,7 +62,7 @@ export default function Inicio() {
   const { dados: r, erro, carregando, recarregar } = useDados(() => api('/paciente/resumo'));
 
   const marca = (
-    <span className="barra__marca"><Logo tamanho={30} /> Cirurgia Conectada</span>
+    <span className="barra__marca"><Logo tamanho={30} claro /> Cirurgia Conectada</span>
   );
 
   return (
@@ -93,7 +93,7 @@ export default function Inicio() {
       {r && (
         <nav className="menu" aria-label="Áreas do paciente">
           <ItemMenu
-            para="/paciente/orientacoes" cor="azul" icone="documento" titulo="Orientações"
+            para="/paciente/orientacoes" cor="roxo" icone="documento" titulo="Orientações"
             detalhe={r.orientacoesTotal === 0 ? 'Nenhuma orientação ainda' : r.orientacoesPendentes ? `${r.orientacoesPendentes} para confirmar` : 'Todas confirmadas'}
             contador={r.orientacoesPendentes}
           />
