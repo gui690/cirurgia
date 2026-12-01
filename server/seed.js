@@ -77,6 +77,7 @@ async function marcar(store, ctl, cirurgiaId, pacienteId, itens, orientacoes) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await import('./env.js');
   const { criarStore } = await import('./store.js');
   const store = await criarStore();
   await semear(store);

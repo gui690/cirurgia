@@ -119,9 +119,19 @@ export class MongoStore {
 
 export async function criarStore() {
   if (process.env.MONGODB_URI) {
-    const store = await MongoStore.conectar(process.env.MONGODB_URI, process.env.MONGODB_DB);
-    console.log('[dados] Conectado ao MongoDB.');
-    return store;
+    try {
+      const store = await MongoStore.conectar(process.env.MONGODB_URI, process.env.MONGODB_DB);
+      console.log(`[dados] Conectado ao MongoDB (banco: ${process.env.MONGODB_DB || 'cirurgia_conectada'}).`);
+      return store;
+    } catch (erro) {
+      console.error('\n[dados] Não foi possível conectar ao MongoDB.');
+      console.error(`        Motivo: ${erro.message}`);
+      console.error('        Confira no arquivo .env:');
+      console.error('        - se o endereço MONGODB_URI está correto (usuário, senha e nome do cluster);');
+      console.error('        - no MongoDB Atlas, se o seu IP está liberado em Network Access;');
+      console.error('        - no MongoDB local, se o serviço do MongoDB está ligado.\n');
+      process.exit(1);
+    }
   }
   const arquivo = process.env.DATA_FILE || path.resolve('data', 'db.json');
   console.log(`[dados] MONGODB_URI não definida — usando armazenamento local em ${arquivo}`);

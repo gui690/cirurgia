@@ -24,12 +24,15 @@ Para desenvolver com recarga automática:
 npm run dev       # interface em http://localhost:5173 (API em 3001)
 ```
 
-Com MongoDB:
+### Usando o seu MongoDB
 
-```bash
-cp .env.example .env   # ajuste MONGODB_URI e JWT_SECRET
-MONGODB_URI="mongodb://localhost:27017" JWT_SECRET="um-segredo-longo" npm start
-```
+1. Copie o arquivo `.env.example` e renomeie a cópia para `.env` (na raiz do projeto).
+2. Em `MONGODB_URI`, cole o endereço do seu banco:
+   - MongoDB Atlas: `mongodb+srv://USUARIO:SENHA@SEU-CLUSTER.mongodb.net/`
+   - MongoDB local: `mongodb://localhost:27017`
+3. Rode `npm start`. Deve aparecer `[dados] Conectado ao MongoDB`.
+
+Com o `MONGODB_URI` vazio, o sistema usa o arquivo local `data/db.json`.
 
 Na primeira execução, com o banco vazio, são criados dados de demonstração. Para recriá-los: `npm run seed`.
 
