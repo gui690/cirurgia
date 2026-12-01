@@ -7,7 +7,7 @@ import { iniciais } from '../formato.js';
 export function Tela({ titulo, voltar, perfil = true, larga = false, acao, children, aviso, marca, semPadding }) {
   const navegar = useNavigate();
   useEffect(() => {
-    document.title = titulo ? `${titulo} · Cirurgia Conectada` : 'Cirurgia Conectada';
+    document.title = titulo ? `${titulo} · Elo` : 'Elo';
   }, [titulo]);
   return (
     <div className={`tela${larga ? ' tela--larga' : ''}`}>

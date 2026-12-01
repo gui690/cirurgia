@@ -22,7 +22,7 @@ export default function Login() {
   const [enviando, setEnviando] = useState(false);
   const refEmail = useRef(null);
 
-  useEffect(() => { document.title = 'Entrar · Cirurgia Conectada'; }, []);
+  useEffect(() => { document.title = 'Entrar · Elo'; }, []);
 
   async function enviar(e) {
     e.preventDefault();
@@ -56,8 +56,8 @@ export default function Login() {
       <div className="login__caixa">
         <div className="login__marca">
           <Logo tamanho={76} />
-          <h1>Cirurgia Conectada</h1>
-          <p>Seu preparo, passo a passo</p>
+          <h1>Elo</h1>
+          <p>Seu preparo para a cirurgia, passo a passo</p>
         </div>
 
         <form className="cartao" onSubmit={enviar} noValidate>

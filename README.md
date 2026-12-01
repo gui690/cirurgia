@@ -1,4 +1,9 @@
-# Cirurgia Conectada
+# Elo
+
+**Seu preparo para a cirurgia, passo a passo.**
+
+Elo é o nome do aplicativo do projeto Cirurgia Conectada. Elo é o que une duas partes, e o app faz isso
+entre paciente, equipe de saúde e hospital; o logotipo mostra essa ligação com dois pontos conectados.
 
 Plataforma que centraliza as orientações pré e pós-operatórias entre hospital, equipe de saúde e paciente.
 Esta é a implementação da **Entrega 04 — Design da Interface**: identidade visual, catálogo de componentes, as 10 telas

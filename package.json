@@ -1,8 +1,8 @@
 {
-  "name": "cirurgia-conectada",
+  "name": "elo",
   "version": "1.0.0",
   "private": true,
-  "description": "Cirurgia Conectada — orientações pré e pós-operatórias entre hospital, equipe de saúde e paciente.",
+  "description": "Elo — orientações pré e pós-operatórias entre hospital, equipe de saúde e paciente.",
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n api,web -c blue,green \"node --watch server/index.js\" \"vite\"",

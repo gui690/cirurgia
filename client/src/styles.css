@@ -1,4 +1,4 @@
-/* Cirurgia Conectada — identidade visual em tons de roxo.
+/* Elo — identidade visual em tons de roxo.
    Roxo para a marca e as ações principais; verde, âmbar e vermelho mantêm o
    significado definido na Entrega 04 (concluído, atenção, erro).
    Todos os pares de texto atingem 4,5:1 (WCAG AA). */
@@ -213,7 +213,7 @@ select.entrada { appearance: none; background-image: url("data:image/svg+xml,%3C
   var(--fundo); }
 .login__caixa { width: 100%; max-width: 420px; }
 .login__marca { text-align: center; margin-bottom: 28px; display: grid; justify-items: center; gap: 12px; }
-.login__marca h1 { font-size: 30px; font-weight: 800; color: var(--roxo-escuro); letter-spacing: -0.015em; }
+.login__marca h1 { font-size: 56px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: var(--roxo-escuro); background: linear-gradient(135deg, #8a5cf0 0%, var(--roxo-escuro) 75%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: 4px; }
 .login__marca p { color: var(--texto-apoio); font-size: 18px; }
 .login .cartao { padding: 24px 20px; box-shadow: 0 2px 4px rgba(62,31,134,.05), 0 18px 40px rgba(62,31,134,.12); border-color: #e9e1f7; }
 .login__rodape { text-align: center; margin-top: 20px; font-size: 15px; color: var(--texto-apoio); }

@@ -62,7 +62,7 @@ export default function Inicio() {
   const { dados: r, erro, carregando, recarregar } = useDados(() => api('/paciente/resumo'));
 
   const marca = (
-    <span className="barra__marca"><Logo tamanho={30} claro /> Cirurgia Conectada</span>
+    <span className="barra__marca"><Logo tamanho={30} claro /> Elo</span>
   );
 
   return (
