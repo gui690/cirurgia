@@ -53,6 +53,24 @@ O Elo é um aplicativo web instalável (PWA): ganha ícone próprio e abre em ja
 
 Os dados de saúde (`/api`) nunca ficam guardados no aparelho: sempre vêm do servidor.
 
+### Aplicativo Android
+
+O Elo também é um aplicativo Android de verdade (pasta `android/`, feito com Capacitor).
+
+**Baixar o APK pronto:** a cada atualização do código, o GitHub gera o aplicativo e publica em
+[Releases → Elo para Android](https://github.com/gui690/cirurgia/releases/tag/android). No celular, baixe
+`Elo.apk` e toque para instalar (o Android vai pedir para permitir a instalação de apps desta fonte).
+
+**Usar:** o app conversa com o servidor do Elo rodando no computador.
+1. No computador, rode `npm start` e anote o endereço da linha `No celular (mesmo Wi-Fi): http://...`.
+2. Com o celular no mesmo Wi-Fi, abra o Elo e digite esse endereço em "Conectar ao servidor". O app guarda o endereço.
+
+**Gerar o APK no próprio computador** (opcional; requer Node.js 22+ e Android Studio):
+```bash
+npm run android:sync     # compila a interface e copia para o projeto Android
+npm run android:abrir    # abre no Android Studio: Build → Build APK(s)
+```
+
 ### Contas de demonstração (senha: `cirurgia123`)
 
 | Perfil        | E-mail                          | O que mostra                                                  |

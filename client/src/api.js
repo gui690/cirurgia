@@ -1,4 +1,50 @@
+import { Capacitor } from '@capacitor/core';
+
 const CHAVE = 'cc.sessao';
+const CHAVE_SERVIDOR = 'elo.servidor';
+
+// true quando o Elo roda como aplicativo instalado no Android (e não no navegador).
+export const ehApp = Capacitor.isNativePlatform();
+
+// No navegador a API está no mesmo endereço da página. No aplicativo, no endereço configurado.
+export function lerServidor() {
+  try {
+    return localStorage.getItem(CHAVE_SERVIDOR) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function normalizarServidor(texto) {
+  let t = texto.trim().replace(/\/+$/, '');
+  if (!t) return '';
+  if (!/^https?:\/\//i.test(t)) t = `http://${t}`;
+  if (/^http:\/\/[^/:]+$/i.test(t)) t += ':3001'; // sem porta: usa a porta padrão do Elo
+  return t;
+}
+
+export function gravarServidor(endereco) {
+  try {
+    localStorage.setItem(CHAVE_SERVIDOR, endereco);
+  } catch { /* ignora */ }
+}
+
+const baseApi = () => (ehApp ? lerServidor() : '') + '/api';
+
+// Confere se há um servidor do Elo respondendo no endereço informado.
+export async function testarServidor(endereco) {
+  const controle = new AbortController();
+  const tempo = setTimeout(() => controle.abort(), 6000);
+  try {
+    const r = await fetch(`${endereco}/api/saude`, { signal: controle.signal });
+    const dados = await r.json();
+    return r.ok && dados.ok === true;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(tempo);
+  }
+}
 
 export function lerSessao() {
   try {
@@ -29,7 +75,7 @@ export async function api(caminho, { metodo = 'GET', corpo } = {}) {
   const sessao = lerSessao();
   let resp;
   try {
-    resp = await fetch(`/api${caminho}`, {
+    resp = await fetch(`${baseApi()}${caminho}`, {
       method: metodo,
       headers: {
         ...(corpo !== undefined && { 'Content-Type': 'application/json' }),
@@ -38,7 +84,7 @@ export async function api(caminho, { metodo = 'GET', corpo } = {}) {
       body: corpo !== undefined ? JSON.stringify(corpo) : undefined,
     });
   } catch {
-    throw new ErroApi(0, 'Sem conexão com o servidor. Verifique sua internet e tente de novo.');
+    throw new ErroApi(0, ehApp ? 'Não foi possível falar com o servidor do Elo. Confira se ele está ligado e se o celular está no mesmo Wi-Fi.' : 'Sem conexão com o servidor. Verifique sua internet e tente de novo.');
   }
   const dados = await resp.json().catch(() => ({}));
   if (!resp.ok) {

@@ -1,0 +1,19 @@
+{
+  "appId": "br.com.elo.cirurgia",
+  "appName": "Elo",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "backgroundColor": "#F7F4FCFF"
+  },
+  "plugins": {
+    "StatusBar": {
+      "backgroundColor": "#3E1F86",
+      "style": "DARK",
+      "overlaysWebView": false
+    }
+  }
+}

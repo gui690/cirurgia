@@ -16,6 +16,23 @@ export function criarApp(store, { pastaWeb } = {}) {
   });
 
   const api = express.Router();
+  // O aplicativo Android (Capacitor) roda na origem http://localhost do próprio celular.
+  // Só essas origens podem chamar a API de fora; nenhum outro site é liberado.
+  const ORIGENS_APP = new Set(['http://localhost', 'https://localhost', 'capacitor://localhost']);
+  api.use((req, res, next) => {
+    const origem = req.headers.origin;
+    if (origem && ORIGENS_APP.has(origem)) {
+      res.set({
+        'Access-Control-Allow-Origin': origem,
+        'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+        'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+        'Access-Control-Max-Age': '600',
+        Vary: 'Origin',
+      });
+      if (req.method === 'OPTIONS') return res.sendStatus(204);
+    }
+    next();
+  });
   api.use((_req, res, next) => (res.set('Cache-Control', 'no-store'), next()));
 
   api.get('/saude', (_req, res) => res.json({ ok: true }));

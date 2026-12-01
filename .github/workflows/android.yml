@@ -1,0 +1,66 @@
+# Gera o aplicativo Android do Elo (.apk) e publica na página de versões (Releases) do repositório.
+name: App Android
+
+on:
+  push:
+    branches: [main, 'ccr-*']
+    paths: ['client/**', 'android/**', 'assets/**', 'capacitor.config.json', 'package.json', 'package-lock.json', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Compilar a interface
+        run: npm run build
+
+      - name: Copiar a interface para o projeto Android
+        run: npx cap sync android
+
+      - name: Gerar o APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../Elo.apk
+
+      - name: Guardar o APK na execução
+        uses: actions/upload-artifact@v4
+        with:
+          name: Elo-android
+          path: Elo.apk
+
+      - name: Publicar na página de versões
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete android --yes --cleanup-tag || true
+          gh release create android Elo.apk \
+            --target "${{ github.sha }}" \
+            --prerelease \
+            --title "Elo para Android" \
+            --notes "Aplicativo Android do Elo, gerado automaticamente a partir do commit ${{ github.sha }}. Baixe o arquivo Elo.apk no celular e instale. Se já tiver uma versão instalada, desinstale-a antes."

@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useSessao, INICIO_POR_PERFIL } from '../sessao.jsx';
 import { Logo } from '../components/Icone.jsx';
 import { Aviso, Botao, Campo, CampoSenha } from '../components/ui.jsx';
+import ConfigServidor from '../components/Servidor.jsx';
+import { ehApp, lerServidor } from '../api.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const DEMO = [
@@ -21,6 +23,9 @@ export default function Login() {
   const [erroGeral, setErroGeral] = useState('');
   const [enviando, setEnviando] = useState(false);
   const refEmail = useRef(null);
+  const [servidor, setServidor] = useState(lerServidor);
+  const [trocandoServidor, setTrocandoServidor] = useState(false);
+  const pedirServidor = ehApp && (!servidor || trocandoServidor);
 
   useEffect(() => { document.title = 'Entrar · Elo'; }, []);
 
@@ -60,6 +65,14 @@ export default function Login() {
           <p>Seu preparo para a cirurgia, passo a passo</p>
         </div>
 
+        {pedirServidor ? (
+          <ConfigServidor
+            atual={servidor}
+            aoSalvar={(e) => { setServidor(e); setTrocandoServidor(false); setErroGeral(''); }}
+            aoCancelar={servidor ? () => setTrocandoServidor(false) : null}
+          />
+        ) : (
+        <>
         <form className="cartao" onSubmit={enviar} noValidate>
           {expirou && !erroGeral && (
             <div style={{ marginBottom: 18 }}>
@@ -107,6 +120,15 @@ export default function Login() {
             <p className="apoio" style={{ textAlign: 'center' }}>Senha de todas as contas: cirurgia123</p>
           </div>
         </details>
+
+        {ehApp && (
+          <p className="login__rodape">
+            Servidor: {servidor.replace(/^https?:\/\//, '')}{' '}
+            <button type="button" className="botao botao--texto" style={{ minHeight: 36, padding: '4px 8px' }} onClick={() => setTrocandoServidor(true)}>Alterar</button>
+          </p>
+        )}
+        </>
+        )}
       </div>
     </main>
   );

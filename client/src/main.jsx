@@ -5,6 +5,10 @@ import App from './App.jsx';
 import { SessaoProvider } from './sessao.jsx';
 import { ToastProvider } from './components/ui.jsx';
 import './styles.css';
+import { iniciarNativo } from './nativo.js';
+import { ehApp } from './api.js';
+
+iniciarNativo();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -19,7 +23,7 @@ createRoot(document.getElementById('root')).render(
 );
 
 // Torna o Elo instalável como aplicativo (só na versão compilada, não durante o desenvolvimento).
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+if ('serviceWorker' in navigator && import.meta.env.PROD && !ehApp) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });
